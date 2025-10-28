@@ -1,0 +1,21 @@
+extends ../layout
+block content
+  h2= invitado._id ? "Editar Invitado" : "Nuevo Invitado"
+  form(method="post", action= invitado._id ? `/admin/invitados/${invitado._id}` : "/admin/invitados")
+    label Nombre
+    input(type="text", name="nombre", required, value=invitado.nombre || "")
+    label Email
+    input(type="email", name="email", value=invitado.email || "")
+    label Teléfono
+    input(type="text", name="telefono", value=invitado.telefono || "")
+    label Evento
+    select(name="evento")
+      option(value="") (sin evento)
+      each e in eventos
+        option(value=e._id selected=(invitado.evento && invitado.evento.toString()===e._id.toString()))= e.nombre
+    label RSVP
+    select(name="rsvp")
+      option(value="pendiente" selected=invitado.rsvp==="pendiente") pendiente
+      option(value="confirmado" selected=invitado.rsvp==="confirmado") confirmado
+      option(value="rechazado" selected=invitado.rsvp==="rechazado") rechazado
+    button.btn.btn-primary(type="submit") Guardar

@@ -1,0 +1,51 @@
+extends layout
+block content
+  h2 Resumen
+  .row
+    .card
+      h3 Últimos eventos
+      if eventos.length
+        table
+          thead
+            tr
+              th Nombre
+              th Fecha
+              th Estado
+          tbody
+            each e in eventos
+              tr
+                td= e.nombre
+                td= e.fecha ? new Date(e.fecha).toLocaleDateString() : "-"
+                td= e.estado
+      else
+        p No hay eventos.
+    .card
+      h3 Últimos invitados
+      if invitados.length
+        table
+          thead
+            tr
+              th Nombre
+              th Email
+          tbody
+            each i in invitados
+              tr
+                td= i.nombre
+                td= i.email
+      else
+        p No hay invitados.
+    .card
+      h3 Últimos proveedores
+      if proveedores.length
+        table
+          thead
+            tr
+              th Nombre
+              th Categoría
+          tbody
+            each p in proveedores
+              tr
+                td= p.nombre
+                td= p.categoria || "-"
+      else
+        p No hay proveedores.

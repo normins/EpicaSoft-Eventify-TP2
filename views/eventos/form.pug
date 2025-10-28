@@ -1,0 +1,15 @@
+extends ../layout
+block content
+  h2= evento._id ? "Editar Evento" : "Nuevo Evento"
+  form(method="post", action= evento._id ? `/admin/eventos/${evento._id}` : "/admin/eventos")
+    label Nombre
+    input(type="text", name="nombre", required, value=evento.nombre || "")
+    label Fecha
+    input(type="date", name="fecha", value= evento.fecha ? new Date(evento.fecha).toISOString().slice(0,10) : "")
+    label Estado
+    select(name="estado")
+      option(value="activo" selected=evento.estado==="activo") activo
+      option(value="cancelado" selected=evento.estado==="cancelado") cancelado
+    label Descripción
+    textarea(name="descripcion")= evento.descripcion || ""
+    button.btn.btn-primary(type="submit") Guardar

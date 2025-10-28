@@ -1,0 +1,28 @@
+extends ../layout
+block content
+  h2 Invitados
+  a.btn.btn-primary(href="/admin/invitados/nuevo") + Nuevo
+  if invitados.length
+    table
+      thead
+        tr
+          th Nombre
+          th Email
+          th Teléfono
+          th Evento
+          th RSVP
+          th Acciones
+      tbody
+        each i in invitados
+          tr
+            td= i.nombre
+            td= i.email
+            td= i.telefono
+            td= i.evento ? i.evento.nombre : "-"
+            td= i.rsvp
+            td
+              a.btn(href=`/admin/invitados/${i._id}/editar`) Editar
+              form(method="post", action=`/admin/invitados/${i._id}/eliminar`, style="display:inline-block;margin-left:8px")
+                button.btn(type="submit", onclick="return confirm('¿Eliminar?')") Eliminar
+  else
+    p No hay invitados.

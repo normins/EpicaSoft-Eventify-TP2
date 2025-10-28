@@ -1,0 +1,15 @@
+extends ../layout
+block content
+  h2= proveedor._id ? "Editar Proveedor" : "Nuevo Proveedor"
+  form(method="post", action= proveedor._id ? `/admin/proveedores/${proveedor._id}` : "/admin/proveedores")
+    label Nombre
+    input(type="text", name="nombre", required, value=proveedor.nombre || "")
+    label Categoría
+    input(type="text", name="categoria", value=proveedor.categoria || "")
+    label Contacto
+    input(type="text", name="contacto", value=proveedor.contacto || "")
+    label Teléfono
+    input(type="text", name="telefono", value=proveedor.telefono || "")
+    label Email
+    input(type="email", name="email", value=proveedor.email || "")
+    button.btn.btn-primary(type="submit") Guardar
